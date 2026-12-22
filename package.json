@@ -1,0 +1,46 @@
+{
+	"name": "tinacms-plandalf",
+	"version": "1.0.0",
+	"description": "Buy buttons, Checkouts and Deadline timers for TinaCMS",
+	"license": "MIT",
+	"type": "module",
+	"keywords": [
+		"tinacms",
+		"plandalf",
+		"checkout",
+		"mdx"
+	],
+	"files": [
+		"build",
+		"logo.png",
+		"CHANGELOG.md"
+	],
+	"exports": {
+		".": {
+			"types": "./build/index.d.ts",
+			"default": "./build/index.js"
+		},
+		"./schema": {
+			"types": "./build/schema.d.ts",
+			"default": "./build/schema.js"
+		}
+	},
+	"scripts": {
+		"build": "tsc",
+		"test": "npm run build && node --test test.mjs",
+		"lint": "biome lint src test.mjs",
+		"prepack": "npm run build"
+	},
+	"peerDependencies": {
+		"tinacms": "^3.15.4",
+		"react": "^19.0.0",
+		"react-dom": "^19.0.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.12",
+		"@tinacms/mdx": "2.4.2",
+		"@types/react": "19.3.4",
+		"happy-dom": "20.14.6",
+		"typescript": "5.9.3"
+	}
+}
